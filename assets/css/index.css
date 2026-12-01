@@ -4,6 +4,7 @@
 :root {
   --deep-blue: #2c3d5f;
   --white: #fff;
+  --black: #000;
   --gradient: linear-gradient(90deg, #baf7ff 0%, #ffe6f7 47.12%, #fffdd1 100%);
 }
 
@@ -26,12 +27,23 @@ h2 {
 
 a {
   text-decoration: none;
+  color: var(--black);
 }
 
 a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25rem;
   text-decoration-thickness: 0.1rem;
+}
+
+main {
+  width: 80%;
+  margin: 5rem auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
 }
 
 /* Header */
