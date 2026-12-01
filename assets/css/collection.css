@@ -1,0 +1,53 @@
+section {
+  display: flex;
+  justify-content: stretch;
+  align-items: flex-start;
+  gap: 3.5rem;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  flex-basis: 25%;
+  text-align: center;
+  /* width: 35%; */
+}
+
+aside img {
+  width: 12rem;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+
+.collection_grid {
+  display: grid;
+  gap: 1.5rem;
+  flex-basis: 75%;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.collection_grid div {
+  overflow: hidden;
+  height: 22rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.collection_grid div:hover img {
+  height: 115%;
+  width: 115%;
+}
+
+.collection_grid div img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition:
+    width 0.5s,
+    height 0.5s;
+}
