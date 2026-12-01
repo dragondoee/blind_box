@@ -23,6 +23,11 @@
   border-radius: 50%;
 }
 
+.anchor_card p {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
 /* Sections Hirono et DIMOO */
 
 section {
