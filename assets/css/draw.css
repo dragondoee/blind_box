@@ -1,0 +1,86 @@
+form {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  justify-content: center;
+  align-items: center;
+}
+
+form p {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.draw_collection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+}
+
+.draw_collection img {
+  width: 12rem;
+}
+
+.draw_collection p {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+}
+
+.draw_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  width: 80%;
+  gap: 1rem;
+}
+
+.draw_grid img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+[type="radio"] + img {
+  cursor: pointer;
+}
+
+[type="radio"]:checked + img {
+  outline: 0.15rem solid var(--deep-blue);
+}
+
+button {
+  border-style: none;
+  padding: 0.6rem 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+  position: relative;
+  background: var(
+    --gradient,
+    linear-gradient(90deg, #baf7ff 0%, #ffe6f7 47.12%, #fffdd1 100%)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* couleur de fond avec un :after */
+button:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--deep-blue);
+  z-index: -1;
+}

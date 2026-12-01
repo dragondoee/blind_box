@@ -3,7 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="assets/css/index.css" rel="stylesheet" />
+    <link href="assets/css/draw.css" rel="stylesheet" />
     <title>Document</title>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <nav class="menu">
+        <ul>
+          <li><a href="hirono.html">Hirono</a></li>
+          <li><a href="dimoo.html">DIMOO</a></li>
+          <li>
+            <a href="home.html"
+              ><img src="assets/images/logo_V1.svg" alt=""
+            /></a>
+          </li>
+          <li><a href="draw.html">Draw a blind box !</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Draw a blind box !</h1>
+      <form action="">
+        <p>Choisis ta série :</p>
+        <div class="draw_collection">
+          <label>
+            <input type="radio" id="hirono" name="collection" value="hirono" />
+            <img src="assets/images/hirono.png" alt="Option 1" />
+            <p>Hirono</p>
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="collection" value="dimoo" />
+            <img src="assets/images/dimoo.png" alt="Option 2" />
+            <p>DIMOO</p>
+          </label>
+        </div>
+
+        <p>Choisis ta collection :</p>
+        <div class="draw_grid">
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo1" />
+            <img src="assets/images/dimoo.png" alt="Option 1" />
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo2" />
+            <img src="assets/images/dimoo.png" alt="Option 2" />
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo3" />
+            <img src="assets/images/dimoo.png" alt="Option 3" />
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo4" />
+            <img src="assets/images/dimoo.png" alt="Option 4" />
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo5" />
+            <img src="assets/images/dimoo.png" alt="Option 5" />
+          </label>
+          <label>
+            <input type="radio" id="dimoo" name="serie" value="dimoo6" />
+            <img src="assets/images/dimoo.png" alt="Option 6" />
+          </label>
+        </div>
+
+        <button type="submit">Draw !</button>
+      </form>
+    </main>
+
+    <footer>
+      <img src="assets/images/logo_V2.svg" alt="" />
+      <a href="legal_notice.html">Legal notice</a>
+    </footer>
+  </body>
 </html>
