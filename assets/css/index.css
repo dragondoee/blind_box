@@ -97,3 +97,120 @@ footer a {
   font-size: 1.2rem;
   font-weight: 600;
 }
+
+/* Buttons */
+
+button,
+.button {
+  border-style: none;
+  padding: 0.6rem 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.25rem;
+  position: relative;
+  background: var(
+    --gradient,
+    linear-gradient(90deg, #baf7ff 0%, #ffe6f7 47.12%, #fffdd1 100%)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+}
+
+/* couleur de fond avec un :after */
+button:after,
+.button:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--deep-blue);
+  z-index: -1;
+}
+
+/* Modals */
+
+body:has(.modale.active) {
+  overflow: hidden;
+}
+
+.modale {
+  display: none;
+}
+
+.modale.active {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.modale-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 60%;
+  background-color: var(--white);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+  font-size: 1rem;
+}
+
+.modale-informations {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5rem;
+  padding: 2rem;
+}
+
+.modale-informations img {
+  flex-basis: 40%;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.modale-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+#modale-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+#modale-desc {
+  font-size: 1.25rem;
+}
+
+#close-modale {
+  text-align: right;
+  width: fit-content;
+  height: fit-content;
+  font-size: 3rem;
+  cursor: pointer;
+}
