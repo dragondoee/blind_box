@@ -30,20 +30,21 @@ aside img {
   grid-template-rows: repeat(2, 1fr);
 }
 
-.collection_grid div {
+.collection_grid button {
   overflow: hidden;
   height: 22rem;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0;
 }
 
-.collection_grid div:hover img {
+.collection_grid button:hover img {
   height: 115%;
   width: 115%;
 }
 
-.collection_grid div img {
+.collection_grid button img {
   height: 100%;
   width: 100%;
   object-fit: cover;

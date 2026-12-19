@@ -177,7 +177,7 @@ body:has(.modale.active) {
   font-size: 1rem;
 }
 
-.modale-informations {
+#modale-informations {
   display: flex;
   height: 100%;
   width: 100%;
@@ -187,7 +187,7 @@ body:has(.modale.active) {
   padding: 2rem;
 }
 
-.modale-informations img {
+#modale-informations img {
   flex-basis: 40%;
   width: 100%;
   height: 100%;
