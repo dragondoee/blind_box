@@ -22,7 +22,7 @@ aside img {
   border-radius: 50%;
 }
 
-.collection_grid {
+.collection-grid {
   display: grid;
   gap: 1.5rem;
   flex-basis: 75%;
@@ -30,7 +30,7 @@ aside img {
   grid-template-rows: repeat(2, 1fr);
 }
 
-.collection_grid button {
+.collection-grid button {
   overflow: hidden;
   height: 22rem;
   display: flex;
@@ -39,12 +39,12 @@ aside img {
   padding: 0;
 }
 
-.collection_grid button:hover img {
+.collection-grid button:hover img {
   height: 115%;
   width: 115%;
 }
 
-.collection_grid button img {
+.collection-grid button img {
   height: 100%;
   width: 100%;
   object-fit: cover;

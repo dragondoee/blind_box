@@ -1,10 +1,10 @@
 const page = document.body.dataset.page;
-const api_url = "https://api-hirono-dimoo.onrender.com/api";
-const collection = document.querySelector(".collection_grid");
+const apiUrl = "https://api-hirono-dimoo.onrender.com/api";
+const collection = document.querySelector(".collection-grid");
 
 async function getSeriesData() {
   try {
-    const reponse = await fetch(api_url+"/series?collection=" + page);
+    const reponse = await fetch(apiUrl+"/series?collection=" + page);
     if (!reponse.ok) {
       throw new Error(`Statut de réponse : ${reponse.status}`);
     }
@@ -12,7 +12,7 @@ async function getSeriesData() {
     const resultat = await reponse.json();
     resultat.series.forEach(element => {
         collection.innerHTML+= `
-        <button type="button" class="serie_btn" data-id="${element.id}">
+        <button type="button" class="serie-btn" data-id="${element.id}">
             <img src="${element.image}" alt="${element.name}">
         </button>`
     });
@@ -27,9 +27,9 @@ getSeriesData()
 const modale = document.querySelector(".modale");
 const closeModaleBtn = document.getElementById("close-modale");
 
-async function showModal(serie_id) {
+async function showModal(serieId) {
   try {
-    const reponse = await fetch(api_url+"/series/" + serie_id);
+    const reponse = await fetch(apiUrl+"/series/" + serieId);
     if (!reponse.ok) {
       throw new Error(`Statut de réponse : ${reponse.status}`);
     }
@@ -53,7 +53,7 @@ async function showModal(serie_id) {
 }
 
 collection.addEventListener("click", (e) => {
-    const bouton = e.target.closest('.serie_btn');
+    const bouton = e.target.closest('.serie-btn');
     if (!bouton) return;
     
     const id = bouton.dataset.id;

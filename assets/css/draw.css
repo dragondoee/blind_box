@@ -12,23 +12,23 @@ form p {
   font-weight: 500;
 }
 
-.draw_collection {
+.draw-collection {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 3rem;
 }
 
-.draw_collection img {
+.draw-collection img {
   width: 12rem;
 }
 
-.draw_collection p {
+.draw-collection p {
   margin-top: 1rem;
   font-size: 1.5rem;
 }
 
-.draw_grid {
+.draw-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(2, 1fr);
@@ -36,7 +36,7 @@ form p {
   gap: 1rem;
 }
 
-.draw_grid img {
+.draw-grid img {
   width: 100%;
   aspect-ratio: 3/4;
   object-fit: cover;
