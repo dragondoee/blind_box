@@ -1,4 +1,4 @@
-section {
+.section {
   display: flex;
   justify-content: stretch;
   align-items: flex-start;
@@ -12,7 +12,7 @@ aside {
   justify-content: center;
   align-items: center;
   flex-basis: 25%;
-  text-align: center;
+  text-align: left;
   /* width: 35%; */
 }
 
