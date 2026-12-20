@@ -1,0 +1,29 @@
+main {
+  max-width: 50rem;
+}
+
+.legal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  text-align: left;
+  word-break: break-word;
+}
+
+.legal-content section {
+  padding-left: 1.25rem;
+  border-left: 0.4rem solid transparent;
+  border-color: var(--deep-blue);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+a {
+  color: var(--deep-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}

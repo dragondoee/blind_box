@@ -27,6 +27,11 @@ h2 {
   font-weight: 600;
 }
 
+p{
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
 a {
   text-decoration: none;
   color: var(--black);
