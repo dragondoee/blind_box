@@ -30,6 +30,7 @@ h2 {
 p{
   font-size: 1.15rem;
   line-height: 1.6;
+  max-width: 80rem;
 }
 
 a {
