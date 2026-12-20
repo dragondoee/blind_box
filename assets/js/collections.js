@@ -4,7 +4,7 @@ const collection = document.querySelector(".collection-grid");
 
 async function getSeriesData() {
   try {
-    const reponse = await fetch(apiUrl+"/series?collection=" + page);
+    const reponse = await fetch(apiUrl + "/series?collection=" + page);
     if (!reponse.ok) {
       throw new Error(`Statut de réponse : ${reponse.status}`);
     }
@@ -29,7 +29,7 @@ const closeModalBtn = document.getElementById("close-modal");
 
 async function modalContent(serieId) {
   try {
-    const reponse = await fetch(apiUrl+"/series/" + serieId);
+    const reponse = await fetch(apiUrl + "/series/" + serieId);
     if (!reponse.ok) {
       throw new Error(`Statut de réponse : ${reponse.status}`);
     }
@@ -43,7 +43,7 @@ async function modalContent(serieId) {
         <div class="modal-text">
           <h2 id="modal-title">${resultat.name}</h2>
           <p id="modal-desc">${resultat.description}</p>
-          <a href="${resultat.product_url}" class="button">See the Blind box</a>
+          <a href="${resultat.product_url}" title="Pop mart blind box - new tab" class="button" target="_blank">See the Blind box</a>
         </div>`
     
     modal.showModal();
