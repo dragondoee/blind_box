@@ -139,32 +139,29 @@ button:after,
 
 /* Modals */
 
-body:has(.modale.active) {
+body:has(dialog[open]) {
   overflow: hidden;
 }
 
-.modale {
-  display: none;
-}
-
-.modale.active {
+.modal {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
   width: 100%;
   height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1;
 }
 
-.modale-content {
-  position: absolute;
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: relative;
+  margin: auto;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   width: 60%;
   height: 60%;
   background-color: var(--white);
@@ -173,11 +170,10 @@ body:has(.modale.active) {
   flex-direction: column;
   justify-content: center;
   align-items: flex-end;
-  z-index: 2;
   font-size: 1rem;
 }
 
-#modale-informations {
+#modal-informations {
   display: flex;
   height: 100%;
   width: 100%;
@@ -187,7 +183,7 @@ body:has(.modale.active) {
   padding: 2rem;
 }
 
-#modale-informations img {
+#modal-informations img {
   flex-basis: 40%;
   width: 100%;
   height: 100%;
@@ -195,7 +191,7 @@ body:has(.modale.active) {
   object-fit: cover;
 }
 
-.modale-text {
+.modal-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -203,23 +199,24 @@ body:has(.modale.active) {
   gap: 2.5rem;
 }
 
-#modale-title {
+#modal-title {
   text-align: center;
   font-size: 2.5rem;
   font-weight: 700;
 }
 
-#modale-desc {
+#modal-desc {
   font-size: 1.25rem;
 }
 
-#close-modale {
+#close-modal {
   text-align: right;
   width: fit-content;
   height: fit-content;
   font-size: 3rem;
   cursor: pointer;
 }
+
 /* A11y */
 
 .skip-link {

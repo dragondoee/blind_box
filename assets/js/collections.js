@@ -24,10 +24,10 @@ async function getSeriesData() {
 getSeriesData()
 
 // Modals
-const modale = document.querySelector(".modale");
-const closeModaleBtn = document.getElementById("close-modale");
+const modal = document.querySelector(".modal");
+const closeModalBtn = document.getElementById("close-modal");
 
-async function showModal(serieId) {
+async function modalContent(serieId) {
   try {
     const reponse = await fetch(apiUrl+"/series/" + serieId);
     if (!reponse.ok) {
@@ -36,17 +36,17 @@ async function showModal(serieId) {
 
     const resultat = await reponse.json();
 
-    const modalInfos = document.getElementById("modale-informations");
+    const modalInfos = document.getElementById("modal-informations");
 
     modalInfos.innerHTML =`
         <img src="${resultat.image}" alt="">
-        <div class="modale-text">
-          <p id="modale-title">${resultat.name}</p>
-          <p id="modale-desc">${resultat.description}</p>
+        <div class="modal-text">
+          <h2 id="modal-title">${resultat.name}</h2>
+          <p id="modal-desc">${resultat.description}</p>
           <a href="${resultat.product_url}" class="button">See the Blind box</a>
         </div>`
     
-    modale.classList.add("active");
+    modal.showModal();
   } catch (erreur) {
     console.error(erreur.message);
   }
@@ -57,9 +57,13 @@ collection.addEventListener("click", (e) => {
     if (!bouton) return;
     
     const id = bouton.dataset.id;
-    showModal(id);
+    modalContent(id);
 });
 
-closeModaleBtn.addEventListener("click", () => {
-  modale.classList.remove("active");
+closeModalBtn.addEventListener("click", () => {
+  modal.close();
+});
+
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) modal.close();
 });

@@ -12,12 +12,14 @@
 
 <body data-page="hirono">
 
-  <div class="modale">
-    <div class="modale-content">
-      <span id="close-modale">&times;</span>
-      <div id="modale-informations"></div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="modal-content">
+      <button type="button" id="close-modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div id="modal-informations"></div>
     </div>
-  </div>
+  </dialog>
 
   <header>
     <a href="#content" class="skip-link">Go to content</a>
@@ -58,8 +60,8 @@
     <img src="assets/images/logo_V2.svg" alt="">
     <a href="legal-notice.html">Legal notice</a>
   </footer>
+
   <script src="assets/js/index.js" defer></script>
   <script src="assets/js/collections.js" defer></script>
 </body>
-
 </html>

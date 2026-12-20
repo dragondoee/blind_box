@@ -9,23 +9,15 @@
   </head>
 
   <body>
-    <div class="modale">
-      <div class="modale-content">
-        <span id="close-modale">&times;</span>
-        <div class="modale-informations">
-          <img src="assets/images/bento/hirono/image_2.webp" alt="" />
-          <div class="modale-text">
-            <p id="modale-title">Name of the figurine</p>
-            <p id="modale-desc">
-              Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum
-              dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit
-              amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem
-              ipsum dolor sit amet Lorem ipsum dolor sit amet
-            </p>
-          </div>
-        </div>
+    <dialog id="modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <div class="modal-content">
+        <button type="button" id="close-modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <div id="modal-informations"></div>
       </div>
-    </div>
+    </dialog>
+
     <header>
       <a href="#content" class="skip-link">Go to content</a>
       <nav class="menu">
