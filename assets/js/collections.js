@@ -2,62 +2,64 @@ const page = document.body.dataset.page;
 const apiUrl = "https://api-hirono-dimoo.onrender.com/api";
 const collection = document.querySelector(".collection-grid");
 
-async function getSeriesData() {
-  try {
-    const reponse = await fetch(apiUrl + "/series?collection=" + page);
-    if (!reponse.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
-    }
+const modal = document.querySelector(".modal");
+const closeModalBtn = document.getElementById("close-modal");
+const modalImage = document.getElementById("modal-image");
+const modalTitle = document.getElementById("modal-title");
+const modalDesc = document.getElementById("modal-desc");
+const modalLink = document.getElementById("modal-link");
 
-    const resultat = await reponse.json();
-    resultat.series.forEach(element => {
-        collection.innerHTML+= `
-        <button type="button" class="serie-btn" data-id="${element.id}">
-            <img src="${element.image}" alt="${element.name}">
-        </button>`
-    });
-  } catch (erreur) {
-    console.error(erreur.message);
+
+async function fetchJson(path) {
+  const response = await fetch(apiUrl + path);
+  if (!response.ok) {
+    throw new Error(`Response status : ${response.status}`);
+  }
+  return response.json();
+}
+
+async function renderSeries() {
+  try {
+    const { series } = await fetchJson("/series?collection=" + page);
+    collection.innerHTML = series
+      .map(
+        (serie) => `
+      <button type="button" class="serie-btn" data-id="${serie.id}">
+        <img src="${serie.image}" alt="${serie.name}">
+      </button>`,
+      )
+      .join("");
+  } catch (error) {
+    console.error(error.message);
   }
 }
 
-getSeriesData()
+renderSeries();
 
 // Modals
-const modal = document.querySelector(".modal");
-const closeModalBtn = document.getElementById("close-modal");
-
-async function modalContent(serieId) {
+async function openSerieModal(serieId) {
   try {
-    const reponse = await fetch(apiUrl + "/series/" + serieId);
-    if (!reponse.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
-    }
+    const result = await fetchJson("/series/" + serieId);
 
-    const resultat = await reponse.json();
+    modalImage.src = result.image;
+    modalTitle.textContent = result.name;
+    modalDesc.textContent = result.description;
+    modalLink.href = result.product_url;
 
-    const modalInfos = document.getElementById("modal-informations");
-
-    modalInfos.innerHTML =`
-        <img src="${resultat.image}" alt="">
-        <div class="modal-text">
-          <h2 id="modal-title">${resultat.name}</h2>
-          <p id="modal-desc">${resultat.description}</p>
-          <a href="${resultat.product_url}" title="Pop mart blind box - new tab" class="button" target="_blank">See the Blind box</a>
-        </div>`
-    
     modal.showModal();
-  } catch (erreur) {
-    console.error(erreur.message);
+  } catch (error) {
+    console.error(error.message);
   }
 }
 
 collection.addEventListener("click", (e) => {
-    const bouton = e.target.closest('.serie-btn');
-    if (!bouton) return;
-    
-    const id = bouton.dataset.id;
-    modalContent(id);
+  const button = e.target.closest(".serie-btn");
+  if (!button) return;
+
+  const id = button.dataset.id;
+  if (!modal.open){
+    openSerieModal(id);
+  }
 });
 
 closeModalBtn.addEventListener("click", () => {
