@@ -13,7 +13,7 @@ aside {
   align-items: center;
   flex-basis: 25%;
   text-align: left;
-  /* width: 35%; */
+  width: 35%;
 }
 
 aside img {
@@ -51,4 +51,42 @@ aside img {
   transition:
     width 0.5s,
     height 0.5s;
+}
+
+/* Responsive */
+
+@media (max-width: 1280px) {
+  .collection-grid {
+    display: grid;
+    gap: 1.5vw;
+    flex-basis: 75%;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  aside {
+    width: 50vw;
+  }
+
+  .collection-grid {
+    display: flex;
+    gap: 1.5vw;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  aside {
+    width: 100%;
+  }
+
+  .section {
+    flex-wrap: wrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 }

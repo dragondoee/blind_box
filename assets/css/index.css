@@ -260,3 +260,38 @@ body:has(dialog[open]) {
   width: 1px !important;
   white-space: nowrap !important;
 }
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  h1,
+  h2 {
+    font-size: 3rem;
+  }
+
+  p{
+    text-align: left;
+  }
+
+  /* Header */
+  .menu {
+    height: 5rem;
+  }
+
+  .menu ul {
+    gap: 6vw;
+  }
+
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 2rem;
+  }
+
+  /* Header */
+  .menu img {
+    width: 30vw;
+    min-width: 110px;
+  }
+}
