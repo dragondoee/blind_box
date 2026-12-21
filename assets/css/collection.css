@@ -53,6 +53,13 @@ aside img {
     height 0.5s;
 }
 
+.loading{
+  margin-top: 5rem;
+  width: 100%;
+  font-size: 1.5rem;
+  color: var(--deep-blue);
+}
+
 /* Responsive */
 
 @media (max-width: 1280px) {
