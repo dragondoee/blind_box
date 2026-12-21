@@ -280,6 +280,10 @@ body:has(dialog[open]) {
 /* Responsive */
 
 @media (max-width: 1024px){
+  .modal {
+    width: 92vw;
+  }
+
   .modal-content{
     height: 90%;
     font-size: 1rem ;
