@@ -33,7 +33,7 @@ https://api-hirono-dimoo.onrender.com/api
 
 ### Conventions de nommage
 
-Utilisation du camelCase en JS et minuscule spéparé par des traits d'union ("-") pour les classes HTML/CSS
+Utilisation du camelCase en JS et minuscule séparé par des traits d'union ("-") pour les classes HTML/CSS
 
 Choix de l'anglais pour les noms de variables et de classes : cohérence et homogénéité du code, lisibilité.
   
