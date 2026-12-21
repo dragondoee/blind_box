@@ -157,6 +157,9 @@ body:has(dialog[open]) {
   max-height: none;
   width: 100%;
   height: 100%;
+  max-width: 62.5rem;
+  margin: auto;
+  overflow: visible;
 }
 
 .modal::backdrop {
@@ -168,8 +171,8 @@ body:has(dialog[open]) {
   margin: auto;
   top: 50%;
   transform: translateY(-50%);
-  width: 60%;
-  height: 60%;
+  width: 100%;
+  height: 70%;
   background-color: var(--white);
   padding: 3rem;
   display: flex;
@@ -191,6 +194,7 @@ body:has(dialog[open]) {
 
 #modal-informations img {
   flex-basis: 40%;
+  min-width: 35%;
   width: 100%;
   height: 100%;
   aspect-ratio: 2/3;
@@ -221,6 +225,12 @@ body:has(dialog[open]) {
   height: fit-content;
   font-size: 3rem;
   cursor: pointer;
+}
+
+.modal-text .button {
+  font-size: 2rem;
+  letter-spacing: 0.25rem;
+  padding: 0.6rem 2rem;
 }
 
 /* A11y */
@@ -269,6 +279,14 @@ body:has(dialog[open]) {
 
 /* Responsive */
 
+@media (max-width: 1024px){
+  .modal-content{
+    height: 90%;
+    font-size: 1rem ;
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 768px) {
   h1,
   h2 {
@@ -288,6 +306,46 @@ body:has(dialog[open]) {
     gap: 6vw;
   }
 
+  /* Modals */
+  .modal-content {
+    padding: 1.5rem;
+  }
+
+  #modal-informations {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  #modal-informations img {
+    flex: none;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 40vh;
+  }
+
+  .modal-text {
+    gap: 1.5rem;
+  }
+
+  #modal-title {
+    font-size: 2rem;
+  }
+
+  #modal-desc {
+    font-size: 1.1rem;
+  }
+
+  #close-modal {
+    font-size: 2.5rem;
+  }
+
+  .modal-text .button {
+    font-size: 1.5rem;
+    letter-spacing: 0.15rem;
+    padding: 0.6rem 1.25rem;
+  }
 }
 
 @media (max-width: 480px) {
@@ -299,5 +357,32 @@ body:has(dialog[open]) {
   .menu img {
     width: 30vw;
     min-width: 110px;
+  }
+
+  /* Modals */
+  .modal {
+    width: 95%;
+  }
+
+  .modal-content {
+    padding: 1rem;
+  }
+
+  #modal-informations {
+    gap: 1.5rem;
+    padding: 0.5rem;
+  }
+
+  #modal-title {
+    font-size: 1.75rem;
+  }
+
+  #modal-desc {
+    font-size: 1rem;
+  }
+
+  .modal-text .button {
+    font-size: 1.25rem;
+    letter-spacing: 0.1rem;
   }
 }
